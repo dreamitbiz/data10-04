@@ -370,4 +370,11 @@ test('엑셀 왕복 — 샘플 파일을 SheetJS 로 다시 읽어도 같은 결
   assert.equal(Object.keys(L.parseModels(L.pickSheet(s2, 'models').aoa).models).length, 8);
 });
 
+const { versions } = await import('../scripts/bump-version.mjs');
+test('판 맞추기 — index.html ?v= · logic.js · app.js 가 같은 판 (scripts/bump-version.mjs)', () => {
+  const v = versions();
+  assert.equal(v.logic, L.VERSION, 'logic.js VERSION'); assert.equal(v.app, L.VERSION, 'app.js APP_VERSION');
+  assert.ok(v.html.length >= 8 && v.html.every(x => x === L.VERSION), 'index.html 의 모든 js·css 에 ?v=' + L.VERSION + ' — ' + JSON.stringify(v.html));
+});
+
 console.log('\n' + passed + '개 통과' + (process.exitCode ? ' — 실패 있음' : ''));

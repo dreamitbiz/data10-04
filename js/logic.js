@@ -13,6 +13,9 @@
   else root.ExtLogic = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
+  /* 판(版) — index.html 의 ?v= · app.js 의 APP_VERSION 과 같아야 합니다(scripts/bump-version.mjs 로 함께 올림).
+     브라우저가 옛 logic.js 와 새 app.js 를 섞어 쓰면 app.js 가 이 값을 보고 계산을 멈춥니다. */
+  var VERSION = '2026-10-27.1';
 
   var SCHEMA_VERSION = 1;
 
@@ -849,6 +852,7 @@
   }
 
   return {
+    VERSION: VERSION,
     SCHEMA_VERSION: SCHEMA_VERSION, TYPES: TYPES, DEFAULT_TYPE_KEYWORDS: DEFAULT_TYPE_KEYWORDS, DEFAULT_PART_SYNONYMS: DEFAULT_PART_SYNONYMS,
     CHECK_FIELDS: CHECK_FIELDS, ISSUE_FIELDS: ISSUE_FIELDS, MODEL_FIELDS: MODEL_FIELDS, FIELD_SETS: FIELD_SETS, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
     STATUS_LABEL: STATUS_LABEL, SHEET_HEAD: SHEET_HEAD, TIER_ORDER: TIER_ORDER, ALIAS_PREFIX: ALIAS_PREFIX,
